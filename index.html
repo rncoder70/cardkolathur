@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf7f1" />
+
+  <!-- ✏️ EDIT: The title and description below appear in browser tabs and in link previews (WhatsApp, Messages, etc.) -->
+  <title>Gayathri &amp; Arjun · Wedding Reception</title>
+  <meta name="description" content="You are warmly invited to the wedding reception of Gayathri Sunil Variar &amp; Arjun C Ramesh — Friday, 01 January 2027, Vista Convention Centre." />
+  <meta property="og:title" content="Gayathri &amp; Arjun · Wedding Reception" />
+  <meta property="og:description" content="Friday, 01 January 2027 · 5 pm to 8:30 pm · Vista Convention Centre" />
+
+  <!-- Fonts: Cormorant Garamond (names & headings), Pinyon Script (little flourishes), Jost (details) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. COLOURS & FONTS
+       Change any colour here and it updates across the page.
+       ========================================================= */
+    :root {
+      --ivory:      #fbf7f1;  /* page background            */
+      --paper:      #fffcf7;  /* cards & photo mount        */
+      --linen:      #efe6da;  /* desk colour on big screens */
+      --blush:      #f3dcd8;  /* soft blush pink            */
+      --blush-soft: #f9ecea;
+      --rose:       #b57a7c;  /* dusty rose (decoration)    */
+      --rose-deep:  #94585c;  /* dusty rose (text)          */
+      --sage:       #8fa088;  /* sage green                 */
+      --sage-soft:  #dfe6d8;
+      --gold:       #c3a466;  /* champagne gold — use sparingly */
+      --gold-soft:  #e6d7b3;
+      --ink:        #4a3b36;  /* main text                  */
+      --ink-soft:   #6d5c56;  /* secondary text             */
+
+      --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+      --font-script:  "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+      --font-body:    "Jost", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* =========================================================
+       2. BASE & PAPER TEXTURE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fine grain laid over everything, like real paper fibres */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .32 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* The invitation "sheet" — full width on phones, a paper card on larger screens */
+    .sheet {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 60% at 0% 0%,   rgba(243, 220, 216, 0.55), transparent 60%),
+        radial-gradient(120% 60% at 100% 100%, rgba(223, 230, 216, 0.6), transparent 60%),
+        var(--ivory);
+    }
+
+    @media (min-width: 700px) {
+      body { padding: 48px 24px; background-color: var(--linen); }
+      .sheet {
+        border-radius: 4px;
+        box-shadow:
+          0 1px 2px rgba(74, 59, 54, 0.06),
+          0 20px 60px -20px rgba(74, 59, 54, 0.25);
+      }
+    }
+
+    section {
+      position: relative;
+      padding: 0 clamp(24px, 7vw, 56px);
+      text-align: center;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================
+       3. FLORAL CORNERS & DIVIDERS
+       ========================================================= */
+    .corner {
+      position: absolute;
+      width: clamp(130px, 36vw, 220px);
+      height: auto;
+      pointer-events: none;
+      transform-origin: 0 0;
+    }
+    .corner--tl { top: 0;    left: 0; }
+    .corner--tr { top: 0;    right: 0;  transform: scaleX(-1); transform-origin: 50% 50%; }
+    .corner--bl { bottom: 0; left: 0;   transform: scaleY(-1); transform-origin: 50% 50%; }
+    .corner--br { bottom: 0; right: 0;  transform: scale(-1, -1); transform-origin: 50% 50%; }
+
+    /* the flowers move in soft, uneven gusts, like a small breeze passing through */
+    .corner use { transform-origin: 0 0; animation: breeze 11s ease-in-out infinite; }
+    .corner--tr use, .corner--br use { animation-delay: -5s; }
+
+    @keyframes breeze {
+      0%   { transform: rotate(0deg)    skewX(0deg); }
+      18%  { transform: rotate(1.6deg)  skewX(-0.6deg); }
+      26%  { transform: rotate(0.4deg)  skewX(0deg); }
+      34%  { transform: rotate(2.4deg)  skewX(-0.9deg); }
+      48%  { transform: rotate(0.6deg)  skewX(0deg); }
+      70%  { transform: rotate(1.2deg)  skewX(-0.4deg); }
+      100% { transform: rotate(0deg)    skewX(0deg); }
+    }
+
+    .divider {
+      display: block;
+      width: min(240px, 70%);
+      height: auto;
+      margin: clamp(56px, 12vw, 84px) auto;
+    }
+
+    /* =========================================================
+       4. OPENING SECTION
+       ========================================================= */
+    .hero {
+      padding-top: clamp(150px, 40vw, 220px);
+      padding-bottom: 8px;
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .names {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-style: italic;
+      font-size: clamp(2.5rem, 11vw, 4.1rem);
+      line-height: 1.05;
+      color: var(--rose-deep);
+      letter-spacing: 0.005em;
+    }
+    .names .name { display: block; }
+    .names .amp {
+      display: block;
+      margin: 4px 0 6px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.75em;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .lead {
+      max-width: 19em;
+      margin: 0 auto 30px;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 4.6vw, 1.4rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .invite-line {
+      max-width: 23em;
+      margin: 34px auto 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4.8vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       5. PHOTO SECTION
+       ========================================================= */
+    /* The illustration already has its own arch frame, sprig and names,
+       so it is shown whole — presented like a printed card resting on the page. */
+    .photo-frame {
+      position: relative;
+      width: min(400px, 86%);
+      margin: 0 auto;
+    }
+    /* fine champagne line floating just outside the card */
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .photo-frame img,
+    .photo-placeholder {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      box-shadow:
+        0 1px 2px rgba(74, 59, 54, 0.08),
+        0 18px 40px -18px rgba(74, 59, 54, 0.35);
+    }
+
+    /* Shown only if the photo file can't be found */
+    .photo-placeholder {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      background: linear-gradient(170deg, var(--blush-soft), var(--sage-soft));
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .photo-frame.no-photo img { display: none; }
+    .photo-frame.no-photo .photo-placeholder { display: flex; }
+
+    /* =========================================================
+       6. RECEPTION DETAILS CARD
+       ========================================================= */
+    .card {
+      position: relative;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 40px clamp(22px, 6vw, 44px) 48px;
+      background: var(--paper);
+      border: 1px solid var(--gold-soft);
+      box-shadow: 0 14px 36px -22px rgba(74, 59, 54, 0.35);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--blush);
+      pointer-events: none;
+    }
+
+    .card-bloom {
+      display: block;
+      width: 64px;
+      height: auto;
+      margin: 0 auto 14px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2rem, 8vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--rose-deep);
+    }
+
+    .date-block { margin: 30px 0 0; }
+
+    .month {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-left: 0.34em; /* balances the letter-spacing */
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin: 6px 0 4px;
+    }
+    .date-row .side {
+      padding: 7px 0;
+      border-top: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .date-row .day {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 15vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .time {
+      display: block;
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .mini-divider {
+      display: block;
+      width: 120px;
+      height: auto;
+      margin: 30px auto;
+    }
+
+    .venue-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 5.5vw, 1.7rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .venue-address {
+      margin: 6px 0 0;
+      font-style: normal;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    /* "View Location" button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 12px 26px;
+      min-height: 46px;
+      border: 1px solid var(--rose);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--rose-deep);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+    }
+    .btn svg { width: 15px; height: 15px; flex: none; }
+    .btn:hover {
+      background: var(--rose-deep);
+      color: var(--paper);
+      transform: translateY(-1px);
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--rose-deep);
+      outline-offset: 4px;
+    }
+
+    /* =========================================================
+       7. CLOSING
+       ========================================================= */
+    .closing {
+      padding-bottom: clamp(170px, 44vw, 240px);
+    }
+
+    .closing-line {
+      max-width: 18em;
+      margin: 0 auto;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 6.2vw, 1.95rem);
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .sign-off { margin: 40px 0 0; }
+    .sign-off .with-love {
+      display: block;
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 7vw, 2.3rem);
+      line-height: 1.2;
+      color: var(--rose);
+    }
+    .sign-off .signature {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 4.6vw, 1.4rem);
+      font-weight: 500;
+      color: var(--rose-deep);
+    }
+    .heart { color: var(--rose); }
+    .nowrap { white-space: nowrap; }
+
+    /* =========================================================
+       8. GENTLE ENTRANCE EFFECTS
+       (Only applied when JavaScript runs, so the page is never blank.)
+       ========================================================= */
+    .js .rise,
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 1.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition-delay: var(--d, 0s);
+    }
+    .js .corner { opacity: 0; transition: opacity 2.2s ease 0.2s; }
+
+    .js.loaded .rise,
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .js.loaded .corner { opacity: 1; }
+
+    /* =========================================================
+       9. FALLING PETALS
+       The petals are added by the script at the bottom.
+       They drift behind the text so the words always stay readable.
+       ========================================================= */
+    .petals {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 3s ease 1.8s;   /* they start after the opening text appears */
+    }
+    .loaded .petals { opacity: 1; }
+
+    /* each petal has three layers: falling (with wind drift) → swaying → fluttering */
+    .petal {
+      position: absolute;
+      top: 0;
+      left: var(--x);
+      width: var(--size);
+      animation: petal-fall var(--fall) linear var(--delay) infinite;
+      will-change: transform;
+    }
+    .petal > span {
+      display: block;
+      animation: petal-sway var(--sway-time) ease-in-out var(--delay) infinite;
+    }
+    .petal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      opacity: var(--alpha);
+      animation: petal-flutter var(--spin) linear var(--delay) infinite;
+    }
+
+    @keyframes petal-fall {
+      from { transform: translate3d(0, -8vh, 0); }
+      to   { transform: translate3d(var(--drift), 108vh, 0); }
+    }
+    @keyframes petal-sway {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(var(--sway)); }
+    }
+    @keyframes petal-flutter {
+      from { transform: rotate3d(var(--rx), 1, 0.3, 0deg); }
+      to   { transform: rotate3d(var(--rx), 1, 0.3, 360deg); }
+    }
+
+    /* keep the text, cards and photo above the petals */
+    .sheet > section,
+    .sheet > .divider { position: relative; z-index: 1; }
+
+    /* Respect guests who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      .corner use { animation: none; }
+      .petals { display: none; }
+      .js .rise,
+      .js .reveal {
+        transform: none;
+        transition: opacity 0.6s ease;
+        transition-delay: 0s;
+      }
+      .btn, .btn:hover { transition: none; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Reusable drawings (leaf, flower, bud, corner spray). You don't need to edit these. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- a single leaf, pointing right from (0,0) -->
+      <g id="leaf">
+        <path d="M0 0 C6 -7 17 -7 24 0 C17 7 6 7 0 0Z" fill="#dfe6d8" stroke="#8fa088" stroke-width=".8" />
+        <path d="M1 0 Q12 -1 21 0" fill="none" stroke="#8fa088" stroke-width=".55" />
+      </g>
+
+      <!-- a five-petal blossom centred on (0,0) -->
+      <g id="bloom">
+        <g fill="#f3dcd8" stroke="#b57a7c" stroke-width=".8">
+          <ellipse cx="0" cy="-8.5" rx="6" ry="8.5" />
+          <ellipse cx="0" cy="-8.5" rx="6" ry="8.5" transform="rotate(72)" />
+          <ellipse cx="0" cy="-8.5" rx="6" ry="8.5" transform="rotate(144)" />
+          <ellipse cx="0" cy="-8.5" rx="6" ry="8.5" transform="rotate(216)" />
+          <ellipse cx="0" cy="-8.5" rx="6" ry="8.5" transform="rotate(288)" />
+        </g>
+        <g fill="none" stroke="#b57a7c" stroke-width=".5" opacity=".7">
+          <path d="M0 -3 L0 -11" /><path d="M0 -3 L0 -11" transform="rotate(72)" />
+          <path d="M0 -3 L0 -11" transform="rotate(144)" /><path d="M0 -3 L0 -11" transform="rotate(216)" />
+          <path d="M0 -3 L0 -11" transform="rotate(288)" />
+        </g>
+        <circle r="3.4" fill="#e6d7b3" stroke="#c3a466" stroke-width=".7" />
+      </g>
+
+      <!-- a closed rosebud pointing up from (0,0) -->
+      <g id="bud">
+        <path d="M0 -2 C-5.5 -7 -4.5 -15 0 -19 C4.5 -15 5.5 -7 0 -2Z" fill="#f3dcd8" stroke="#b57a7c" stroke-width=".8" />
+        <path d="M0 -4 C-1.5 -9 -1 -13 0 -16" fill="none" stroke="#b57a7c" stroke-width=".5" />
+        <path d="M0 0 C-2 -4 -5 -6 -8 -5 M0 0 C2 -4 5 -6 8 -5" fill="none" stroke="#8fa088" stroke-width=".8" stroke-linecap="round" />
+      </g>
+
+      <!-- the corner spray, drawn for the top-left corner (flipped by CSS for the others) -->
+      <symbol id="corner" viewBox="0 0 220 220">
+        <g fill="none" stroke="#8fa088" stroke-width="1.1" stroke-linecap="round">
+          <path d="M8 8 C70 20 120 16 210 38" />
+          <path d="M8 8 C20 70 16 120 38 210" />
+          <path d="M8 8 C38 34 58 54 92 86" />
+          <path d="M118 20 c6 -9 16 -10 20 -4 c3 5 -3 9 -6 5" stroke-width=".8" />
+          <path d="M20 118 c-9 6 -10 16 -4 20 c5 3 9 -3 5 -6" stroke-width=".8" />
+        </g>
+        <!-- leaves along the top stem -->
+        <use href="#leaf" transform="translate(44 16) rotate(-28)" />
+        <use href="#leaf" transform="translate(72 18) rotate(32)" />
+        <use href="#leaf" transform="translate(104 18) rotate(-24) scale(.9)" />
+        <use href="#leaf" transform="translate(140 23) rotate(30) scale(.85)" />
+        <use href="#leaf" transform="translate(172 29) rotate(-14) scale(.75)" />
+        <!-- leaves along the side stem -->
+        <use href="#leaf" transform="translate(16 44) rotate(118)" />
+        <use href="#leaf" transform="translate(18 72) rotate(58)" />
+        <use href="#leaf" transform="translate(18 104) rotate(114) scale(.9)" />
+        <use href="#leaf" transform="translate(23 140) rotate(60) scale(.85)" />
+        <use href="#leaf" transform="translate(29 172) rotate(104) scale(.75)" />
+        <!-- leaves on the diagonal stem -->
+        <use href="#leaf" transform="translate(56 50) rotate(-6) scale(.85)" />
+        <use href="#leaf" transform="translate(52 54) rotate(96) scale(.85)" />
+        <use href="#leaf" transform="translate(76 70) rotate(20) scale(.7)" />
+        <!-- blossoms & buds -->
+        <use href="#bloom" transform="translate(30 30) scale(1.3)" />
+        <use href="#bloom" transform="translate(94 88) rotate(20) scale(.85)" />
+        <use href="#bloom" transform="translate(156 26) rotate(10) scale(.55)" />
+        <use href="#bloom" transform="translate(26 156) rotate(40) scale(.55)" />
+        <use href="#bud" transform="translate(209 38) rotate(100) scale(.9)" />
+        <use href="#bud" transform="translate(38 209) rotate(170) scale(.9)" />
+        <use href="#bud" transform="translate(86 17) rotate(-20) scale(.6)" />
+        <use href="#bud" transform="translate(17 86) rotate(-70) scale(.6)" />
+        <!-- tiny champagne berries -->
+        <g fill="#c3a466">
+          <circle cx="124" cy="36" r="1.6" /><circle cx="131" cy="41" r="1.2" />
+          <circle cx="36" cy="124" r="1.6" /><circle cx="41" cy="131" r="1.2" />
+          <circle cx="66" cy="38" r="1.3" /><circle cx="38" cy="66" r="1.3" />
+          <circle cx="110" cy="76" r="1.2" /><circle cx="76" cy="110" r="1.2" />
+        </g>
+      </symbol>
+
+      <!-- ornamental divider used between sections -->
+      <symbol id="divider" viewBox="0 0 240 30">
+        <g stroke="#e6d7b3" stroke-width="1" stroke-linecap="round">
+          <path d="M8 15 H86" /><path d="M154 15 H232" />
+        </g>
+        <g fill="#c3a466"><circle cx="4" cy="15" r="1.5" /><circle cx="236" cy="15" r="1.5" /></g>
+        <use href="#leaf" transform="translate(108 15) rotate(196) scale(.85)" />
+        <use href="#leaf" transform="translate(108 15) rotate(164) scale(.85)" />
+        <use href="#leaf" transform="translate(132 15) rotate(-16) scale(.85)" />
+        <use href="#leaf" transform="translate(132 15) rotate(16) scale(.85)" />
+        <use href="#bloom" transform="translate(120 15) scale(.7)" />
+      </symbol>
+
+    </defs>
+  </svg>
+
+  <main class="sheet">
+
+    <!-- =====================================================
+         1. OPENING SECTION
+         ===================================================== -->
+    <section class="hero" aria-labelledby="couple-names">
+      <svg class="corner corner--tl" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><use href="#corner" /></svg>
+      <svg class="corner corner--tr" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><use href="#corner" /></svg>
+
+      <!-- ✏️ EDIT: the opening words (written from the bride's parents) -->
+      <p class="kicker rise" style="--d: .2s">With great joy</p>
+
+      <p class="lead rise" style="--d: .4s">
+        We cordially invite you and your family to grace the wedding reception of our&nbsp;daughter
+      </p>
+
+      <!-- ✏️ EDIT: the couple's names -->
+      <h1 class="names" id="couple-names">
+        <span class="name rise" style="--d: .7s">Gayathri Sunil Variar</span>
+        <span class="amp rise" style="--d: 1s">with</span>
+        <span class="name rise" style="--d: 1.25s">Arjun C Ramesh</span>
+      </h1>
+
+      <p class="invite-line rise" style="--d: 1.6s">
+        <span class="nowrap">on Friday, the first of January,</span>
+        <span class="nowrap">two thousand and twenty-seven</span>
+      </p>
+    </section>
+
+    <svg class="divider reveal" viewBox="0 0 240 30" aria-hidden="true" focusable="false"><use href="#divider" /></svg>
+
+    <!-- =====================================================
+         2. PHOTO SECTION
+         ✏️ EDIT: put your photo in the same folder as this file and
+         change "couple-photo.jpg" below to its filename
+         (for example "us.jpg" or "photos/engagement.png").
+         The page is sized for a 3:4 portrait image (like the current one).
+         ===================================================== -->
+    <section class="photo" aria-label="Our photograph">
+      <figure class="reveal" style="margin: 0;">
+        <div class="photo-frame" id="photo-frame">
+          <!-- ✏️ EDIT: the alt text describes the picture for screen readers -->
+          <img
+            src="couple-photo.jpg"
+            alt="Illustrated portrait of Gayathri and Arjun side by side in traditional outfits, framed by a floral arch with the words “Gayathri &amp; Arjun”."
+            width="1086" height="1448"
+            loading="lazy"
+            decoding="async"
+            id="couple-photo"
+          />
+          <div class="photo-placeholder" aria-hidden="true">
+            Your photo will appear here.<br />Save it as “couple-photo.jpg” next to this file.
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <svg class="divider reveal" viewBox="0 0 240 30" aria-hidden="true" focusable="false"><use href="#divider" /></svg>
+
+    <!-- =====================================================
+         3. RECEPTION DETAILS
+         ===================================================== -->
+    <section class="details" aria-labelledby="details-title">
+      <div class="card reveal">
+        <svg class="card-bloom" viewBox="84 0 72 30" aria-hidden="true" focusable="false"><use href="#divider" width="240" height="30" /></svg>
+
+        <h2 id="details-title">Wedding Reception</h2>
+
+        <!-- ✏️ EDIT: date & time. Keep the datetime="" values in YYYY-MM-DDTHH:MM format. -->
+        <p class="date-block">
+          <time datetime="2027-01-01T17:00">
+            <span class="month">January</span>
+            <span class="date-row">
+              <span class="side">Friday</span>
+              <span class="day">01</span>
+              <span class="side">2027</span>
+            </span>
+          </time>
+          <span class="time">5 pm to 8:30 pm</span>
+        </p>
+
+        <svg class="mini-divider" viewBox="0 0 240 30" aria-hidden="true" focusable="false"><use href="#divider" /></svg>
+
+        <!-- ✏️ EDIT: venue -->
+        <p class="venue-name">Vista Convention Centre</p>
+        <address class="venue-address">Illikode, Vengad, Kolathur</address>
+
+        <!-- ✏️ EDIT: Google Maps link.
+             Tip: open Google Maps, find the venue, tap "Share", copy the link,
+             and paste it between the quotes after href= below. -->
+        <a
+          class="btn"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Vista+Convention+Centre%2C+Illikode%2C+Vengad%2C+Kolathur"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          View Location
+          <span class="visually-hidden">(opens Google Maps in a new tab)</span>
+        </a>
+      </div>
+    </section>
+
+    <svg class="divider reveal" viewBox="0 0 240 30" aria-hidden="true" focusable="false"><use href="#divider" /></svg>
+
+    <!-- =====================================================
+         4. CLOSING
+         ===================================================== -->
+    <section class="closing" aria-label="With love">
+      <p class="closing-line reveal">Your presence and blessings would mean the world to&nbsp;us.</p>
+
+      <!-- ✏️ EDIT: sign-off -->
+      <p class="sign-off reveal" style="--d: .2s">
+        <span class="with-love">With love,</span>
+        <!-- ✏️ EDIT: the parents' names in the signature -->
+        <span class="signature">Sunil &amp; Deepa <span class="heart" aria-hidden="true">♡</span></span>
+      </p>
+
+      <svg class="corner corner--bl" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><use href="#corner" /></svg>
+      <svg class="corner corner--br" viewBox="0 0 220 220" aria-hidden="true" focusable="false"><use href="#corner" /></svg>
+    </section>
+
+  </main>
+
+  <script>
+    /* ===========================================================
+       Small script: gentle fade-ins + photo fallback.
+       Nothing here needs editing.
+       =========================================================== */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+
+      // 1. Fade in the opening section once the page is ready
+      function start() {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { root.classList.add("loaded"); });
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+      } else {
+        start();
+      }
+
+      // 2. Softly reveal each section as it scrolls into view
+      var items = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+        items.forEach(function (el) { observer.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      // 3. If the photo file is missing, show a soft placeholder instead of a broken image
+      var photo = document.getElementById("couple-photo");
+      var frame = document.getElementById("photo-frame");
+      function showPlaceholder() { frame.classList.add("no-photo"); }
+      if (photo) {
+        photo.addEventListener("error", showPlaceholder);
+        if (photo.complete && photo.naturalWidth === 0 && photo.currentSrc) showPlaceholder();
+      }
+
+      // 4. Falling petals carried on a small breeze
+      //    ✏️ You can change how many petals fall (phones / larger screens).
+      var PETALS_ON_PHONES = 12;
+      var PETALS_ON_LARGE_SCREENS = 18;
+
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) {
+        var colours = [
+          { fill: "#f3dcd8", line: "#d6a3a2" },  // blush
+          { fill: "#ecc9c6", line: "#c98f90" },  // dusty rose
+          { fill: "#f8e8e5", line: "#ddb4b1" },  // pale blush
+          { fill: "#f1e4c8", line: "#d4bc8a" }   // champagne
+        ];
+        var petalShape = "M10 2 C12.5 -0.5 17 0.5 18.5 4.5 C21 11 16 19.5 10 24 C4 19.5 -1 11 1.5 4.5 C3 0.5 7.5 -0.5 10 2Z";
+        var leafShape  = "M10 0 C17 6 17 17 10 24 C3 17 3 6 10 0Z";
+
+        function rand(min, max) { return min + Math.random() * (max - min); }
+
+        var layer = document.createElement("div");
+        layer.className = "petals";
+        layer.setAttribute("aria-hidden", "true");
+
+        var count = window.innerWidth < 700 ? PETALS_ON_PHONES : PETALS_ON_LARGE_SCREENS;
+        for (var i = 0; i < count; i++) {
+          var isLeaf = i % 7 === 6;                       // an occasional little sage leaf
+          var c = colours[i % colours.length];
+          var fill = isLeaf ? "#dfe6d8" : c.fill;
+          var line = isLeaf ? "#a3b29c" : c.line;
+          var fall = rand(13, 22);                        // seconds to fall the whole screen
+
+          var petal = document.createElement("div");
+          petal.className = "petal";
+          petal.style.setProperty("--x", rand(-10, 95).toFixed(1) + "vw");
+          petal.style.setProperty("--size", rand(13, 21).toFixed(1) + "px");
+          petal.style.setProperty("--fall", fall.toFixed(1) + "s");
+          petal.style.setProperty("--delay", (-rand(0, fall)).toFixed(1) + "s");   // already mid-air when the page opens
+          petal.style.setProperty("--drift", rand(60, 180).toFixed(0) + "px");     // the breeze pushes them sideways
+          petal.style.setProperty("--sway", rand(-40, 40).toFixed(0) + "px");
+          petal.style.setProperty("--sway-time", rand(3.5, 6).toFixed(1) + "s");
+          petal.style.setProperty("--spin", rand(4, 8).toFixed(1) + "s");
+          petal.style.setProperty("--rx", rand(0.2, 1).toFixed(2));
+          petal.style.setProperty("--alpha", rand(0.8, 1).toFixed(2));
+
+          petal.innerHTML =
+            '<span><svg viewBox="0 0 20 25"><path d="' + (isLeaf ? leafShape : petalShape) +
+            '" fill="' + fill + '" stroke="' + line + '" stroke-width=".7"/>' +
+            '<path d="M10 4 Q9.5 13 10 21" fill="none" stroke="' + line + '" stroke-width=".4" opacity=".6"/></svg></span>';
+          layer.appendChild(petal);
+        }
+
+        var sheet = document.querySelector(".sheet");
+        sheet.insertBefore(layer, sheet.firstChild);
+      }
+    })();
+  </script>
+</body>
+</html>
