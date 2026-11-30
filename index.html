@@ -918,7 +918,9 @@
         }
 
         // First interaction anywhere on the page starts the song
-        var startEvents = ["pointerup", "touchend", "click", "keydown", "scroll"];
+        // (every kind of touch, click, key press and scroll — whichever the browser allows first)
+        var startEvents = ["touchstart", "touchmove", "touchend", "pointerdown", "pointerup",
+                           "mousedown", "click", "keydown", "wheel", "scroll"];
         function onFirstInteraction(event) {
           if (guestPausedMusic || !music.paused) return;
           if (event.target && event.target.closest && event.target.closest("#music-toggle")) return;
