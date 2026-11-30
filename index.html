@@ -562,6 +562,16 @@
       to   { transform: scale(1.5); opacity: 0; }
     }
 
+    /* invisible layer that catches the first swipe on phones (see script) */
+    .swipe-catcher {
+      position: fixed;
+      inset: 0;
+      z-index: 55;            /* above the page, below the music button */
+      background: transparent;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     /* Respect guests who prefer less motion */
     @media (prefers-reduced-motion: reduce) {
       .corner use { animation: none; }
@@ -864,10 +874,10 @@
         if (photo.complete && photo.naturalWidth === 0 && photo.currentSrc) showPlaceholder();
       }
 
-      // 4. Music: starts softly on the guest's first tap / click / key press.
-      //    (Browsers don't allow sound before the guest touches the page,
-      //    and a scroll alone usually doesn't count — so we try on scroll too,
-      //    but the first tap is what reliably starts it.)
+      // 4. Music: starts softly on the guest's first scroll, tap, click or key press.
+      //    (Phones only allow sound after a "real" touch, and a normal
+      //    swipe-to-scroll doesn't count. So on phones the first swipe is
+      //    handled by the page itself — see "first swipe" below — which does count.)
       var music = document.getElementById("bg-music");
       var musicButton = document.getElementById("music-toggle");
       var MUSIC_VOLUME = 0.6;          // ✏️ 0 = silent, 1 = full volume
@@ -916,10 +926,86 @@
         }
         function stopListening() {
           startEvents.forEach(function (name) { window.removeEventListener(name, onFirstInteraction, true); });
+          removeSwipeCatcher();
         }
         startEvents.forEach(function (name) {
           window.addEventListener(name, onFirstInteraction, { capture: true, passive: true });
         });
+
+        // Try to start the song 1 second after the page loads.
+        // Some browsers allow this (e.g. many in-app browsers such as WhatsApp's);
+        // others (iPhone Safari, Chrome) refuse until the guest touches the page —
+        // then the first swipe / tap below starts it instead.
+        setTimeout(function () {
+          if (!guestPausedMusic && music.paused) playSoftly();
+        }, 1000);
+
+        // First swipe (phones only): an invisible layer catches the guest's very
+        // first swipe and scrolls the page itself, so it feels like normal
+        // scrolling. Because the page handled the touch, the phone allows the
+        // song to start. The layer is removed straight after — one swipe only.
+        var swipeCatcher = null;
+        function removeSwipeCatcher() {
+          if (swipeCatcher) { swipeCatcher.remove(); swipeCatcher = null; }
+        }
+
+        if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+          swipeCatcher = document.createElement("div");
+          swipeCatcher.className = "swipe-catcher";
+          swipeCatcher.setAttribute("aria-hidden", "true");
+          document.body.appendChild(swipeCatcher);
+
+          var startY = 0, lastY = 0, lastTime = 0, speed = 0, moved = false;
+
+          swipeCatcher.addEventListener("touchstart", function (event) {
+            var touch = event.touches[0];
+            startY = lastY = touch.clientY;
+            lastTime = event.timeStamp;
+            speed = 0;
+            moved = false;
+          }, { passive: true });
+
+          swipeCatcher.addEventListener("touchmove", function (event) {
+            var touch = event.touches[0];
+            var distance = lastY - touch.clientY;
+            if (Math.abs(touch.clientY - startY) > 6) moved = true;
+            window.scrollBy(0, distance);                       // move the page with the finger
+            speed = distance / Math.max(1, event.timeStamp - lastTime);
+            lastY = touch.clientY;
+            lastTime = event.timeStamp;
+            if (event.cancelable) event.preventDefault();
+          }, { passive: false });
+
+          swipeCatcher.addEventListener("touchend", function (event) {
+            var touch = event.changedTouches[0];
+            if (event.cancelable) event.preventDefault();       // we handle the tap ourselves below
+            if (!guestPausedMusic) playSoftly();                // ♪ start the song
+            removeSwipeCatcher();
+
+            if (moved) {
+              glide(speed);                                     // let the page coast, like a normal flick
+            } else {
+              // It was a tap, not a swipe: pass it on to the link/button underneath
+              var under = document.elementFromPoint(touch.clientX, touch.clientY);
+              var clickable = under && under.closest && under.closest("a, button");
+              if (clickable) clickable.click();
+            }
+          });
+        }
+
+        // Gentle "coasting" after the first flick, slowing down naturally
+        function glide(pxPerMs) {
+          if (reduceMotion) return;
+          var velocity = pxPerMs * 16;                          // pixels per frame
+          var stop = function () { velocity = 0; };
+          window.addEventListener("touchstart", stop, { once: true, passive: true });
+          (function step() {
+            if (Math.abs(velocity) < 0.5) return;
+            window.scrollBy(0, velocity);
+            velocity *= 0.95;
+            requestAnimationFrame(step);
+          })();
+        }
 
         // The round button pauses / plays
         musicButton.addEventListener("click", function () {
