@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#fbf7f1" />
+  <!-- tab icon: a tiny blossom -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cg fill='%23f3dcd8' stroke='%23b57a7c' stroke-width='1.2'%3E%3Cellipse cy='-7' rx='5.5' ry='7.5'/%3E%3Cellipse cy='-7' rx='5.5' ry='7.5' transform='rotate(72)'/%3E%3Cellipse cy='-7' rx='5.5' ry='7.5' transform='rotate(144)'/%3E%3Cellipse cy='-7' rx='5.5' ry='7.5' transform='rotate(216)'/%3E%3Cellipse cy='-7' rx='5.5' ry='7.5' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3.2' fill='%23e6d7b3' stroke='%23c3a466'/%3E%3C/svg%3E" />
 
   <!-- ✏️ EDIT: The title and description below appear in browser tabs and in link previews (WhatsApp, Messages, etc.) -->
   <title>Gayathri &amp; Arjun · Wedding Reception</title>
@@ -499,10 +501,60 @@
     .sheet > section,
     .sheet > .divider { position: relative; z-index: 1; }
 
+    /* =========================================================
+       10. MUSIC BUTTON
+       A small round button in the corner to pause / play the song.
+       It only appears if the song file is found.
+       ========================================================= */
+    .music-toggle {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 1px solid var(--rose);
+      border-radius: 50%;
+      background: rgba(255, 252, 247, 0.92);
+      color: var(--rose-deep);
+      box-shadow: 0 6px 18px -8px rgba(74, 59, 54, 0.4);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .music-toggle[hidden] { display: none; }
+    .music-toggle:hover { background: var(--blush-soft); }
+    .music-toggle:focus-visible { outline: 2px solid var(--rose-deep); outline-offset: 3px; }
+    .music-toggle svg { width: 22px; height: 22px; }
+
+    /* the slash shows when the music is paused */
+    .music-toggle .slash { transition: opacity 0.3s ease; }
+    .music-toggle.is-playing .slash { opacity: 0; }
+
+    /* a soft ring gently pulses while the song is playing */
+    .music-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      border: 1px solid var(--rose);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .music-toggle.is-playing::after { animation: music-ring 2.6s ease-out infinite; }
+    @keyframes music-ring {
+      from { transform: scale(1);   opacity: 0.6; }
+      to   { transform: scale(1.5); opacity: 0; }
+    }
+
     /* Respect guests who prefer less motion */
     @media (prefers-reduced-motion: reduce) {
       .corner use { animation: none; }
       .petals { display: none; }
+      .music-toggle.is-playing::after { animation: none; }
       .js .rise,
       .js .reveal {
         transform: none;
@@ -734,6 +786,24 @@
 
   </main>
 
+  <!-- =====================================================
+       MUSIC
+       ✏️ EDIT: put your song in the same folder as this file and
+       change "song.mp3" below to its filename.
+       The song starts softly on the guest's first tap or click
+       and loops. Guests can pause it with the round button.
+       ===================================================== -->
+  <audio id="bg-music" src="song.mp3" loop preload="metadata"></audio>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play music" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+      <path class="slash" d="M3 3l18 18" />
+    </svg>
+  </button>
+
   <script>
     /* ===========================================================
        Small script: gentle fade-ins + photo fallback.
@@ -780,7 +850,87 @@
         if (photo.complete && photo.naturalWidth === 0 && photo.currentSrc) showPlaceholder();
       }
 
-      // 4. Falling petals carried on a small breeze
+      // 4. Music: starts softly on the guest's first tap / click / key press.
+      //    (Browsers don't allow sound before the guest touches the page,
+      //    and a scroll alone usually doesn't count — so we try on scroll too,
+      //    but the first tap is what reliably starts it.)
+      var music = document.getElementById("bg-music");
+      var musicButton = document.getElementById("music-toggle");
+      var MUSIC_VOLUME = 0.6;          // ✏️ 0 = silent, 1 = full volume
+      var guestPausedMusic = false;    // never restart if the guest paused it
+      var resumeWhenBack = false;
+
+      if (music && musicButton) {
+        // Show the button only once we know the song file exists
+        music.addEventListener("loadedmetadata", function () { musicButton.hidden = false; });
+        music.addEventListener("error", function () { musicButton.hidden = true; stopListening(); });
+        // (the song may already have loaded before this script ran, e.g. from the browser cache)
+        if (music.readyState >= 1) musicButton.hidden = false;
+
+        music.addEventListener("play",  function () { showPlaying(true); });
+        music.addEventListener("pause", function () { showPlaying(false); });
+
+        function showPlaying(isPlaying) {
+          musicButton.classList.toggle("is-playing", isPlaying);
+          musicButton.setAttribute("aria-pressed", String(isPlaying));
+          musicButton.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
+        }
+
+        function playSoftly() {
+          music.volume = 0;
+          var attempt = music.play();
+          if (attempt && attempt.then) {
+            attempt.then(function () { stopListening(); fadeIn(); }).catch(function () { /* not allowed yet — wait for a tap */ });
+          } else {
+            stopListening(); fadeIn();
+          }
+        }
+
+        function fadeIn() {
+          var step = setInterval(function () {
+            music.volume = Math.min(MUSIC_VOLUME, music.volume + 0.04);
+            if (music.volume >= MUSIC_VOLUME) clearInterval(step);
+          }, 120);
+        }
+
+        // First interaction anywhere on the page starts the song
+        var startEvents = ["pointerup", "touchend", "click", "keydown", "scroll"];
+        function onFirstInteraction(event) {
+          if (guestPausedMusic || !music.paused) return;
+          if (event.target && event.target.closest && event.target.closest("#music-toggle")) return;
+          playSoftly();
+        }
+        function stopListening() {
+          startEvents.forEach(function (name) { window.removeEventListener(name, onFirstInteraction, true); });
+        }
+        startEvents.forEach(function (name) {
+          window.addEventListener(name, onFirstInteraction, { capture: true, passive: true });
+        });
+
+        // The round button pauses / plays
+        musicButton.addEventListener("click", function () {
+          if (music.paused) {
+            guestPausedMusic = false;
+            playSoftly();
+          } else {
+            guestPausedMusic = true;
+            stopListening();
+            music.pause();
+          }
+        });
+
+        // Pause when the guest switches apps or tabs, and resume when they return
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            resumeWhenBack = !music.paused;
+            music.pause();
+          } else if (resumeWhenBack) {
+            music.play().catch(function () {});
+          }
+        });
+      }
+
+      // 5. Falling petals carried on a small breeze
       //    ✏️ You can change how many petals fall (phones / larger screens).
       var PETALS_ON_PHONES = 12;
       var PETALS_ON_LARGE_SCREENS = 18;
