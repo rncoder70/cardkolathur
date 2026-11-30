@@ -213,32 +213,42 @@
     /* =========================================================
        5. PHOTO SECTION
        ========================================================= */
-    /* The illustration already has its own arch frame, sprig and names,
-       so it is shown whole — presented like a printed card resting on the page. */
+    /* The illustration is a cut-out "sticker" on a white background.
+       "multiply" lets the white melt into the paper, so the sticker
+       sits directly on the invitation. */
     .photo-frame {
       position: relative;
-      width: min(400px, 86%);
+      width: min(440px, 94%);
       margin: 0 auto;
-    }
-    /* fine champagne line floating just outside the card */
-    .photo-frame::before {
-      content: "";
-      position: absolute;
-      inset: -9px;
-      border: 1px solid var(--gold-soft);
-      border-radius: 20px;
-      pointer-events: none;
     }
 
     .photo-frame img,
     .photo-placeholder {
       width: 100%;
       height: auto;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
-      box-shadow:
-        0 1px 2px rgba(74, 59, 54, 0.08),
-        0 18px 40px -18px rgba(74, 59, 54, 0.35);
+      aspect-ratio: 1199 / 1312;   /* the picture's own shape: width / height */
+    }
+    .photo-frame img {
+      mix-blend-mode: multiply;
+      filter: brightness(1.04);   /* lifts the off-white background to pure white */
+      /* softly fade the outer edges so no rectangle line shows */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+        linear-gradient(to bottom, transparent, #000 4%, #000 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+        linear-gradient(to bottom, transparent, #000 4%, #000 100%);
+      mask-composite: intersect;
+    }
+    .photo-placeholder { border-radius: 16px; }
+
+    .photo-caption {
+      margin: 14px 0 0;
+      font-family: var(--font-script);
+      font-size: clamp(1.9rem, 7vw, 2.3rem);
+      line-height: 1.2;
+      color: var(--rose);
     }
 
     /* Shown only if the photo file can't be found */
@@ -500,6 +510,8 @@
     /* keep the text, cards and photo above the petals */
     .sheet > section,
     .sheet > .divider { position: relative; z-index: 1; }
+    /* (no z-index here, so the sticker's white background can blend into the paper) */
+    .sheet > section.photo { z-index: auto; }
 
     /* =========================================================
        10. MUSIC BUTTON
@@ -703,8 +715,8 @@
           <!-- ✏️ EDIT: the alt text describes the picture for screen readers -->
           <img
             src="couple-photo.jpg"
-            alt="Illustrated portrait of Gayathri and Arjun side by side in traditional outfits, framed by a floral arch with the words “Gayathri &amp; Arjun”."
-            width="1086" height="1448"
+            alt="Illustration of Gayathri and Arjun standing together on a beach, smiling, with the sea and blue sky behind them."
+            width="1199" height="1312"
             loading="lazy"
             decoding="async"
             id="couple-photo"
@@ -713,6 +725,8 @@
             Your photo will appear here.<br />Save it as “couple-photo.jpg” next to this file.
           </div>
         </div>
+        <!-- ✏️ EDIT: caption under the photo -->
+        <figcaption class="photo-caption">Gayathri &amp; Arjun</figcaption>
       </figure>
     </section>
 
